@@ -20,3 +20,15 @@ th { color: var(--muted); font-weight: 600; }
 .todo { background: #fff3c4; color: #3b2f00; padding: 0 4px; border-radius: 4px; }
 @media (prefers-color-scheme: dark) { .todo { background: #5a4a00; color: #fff3c4; } }
 @media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: 0; padding: 4px 0; } tr { border-bottom: 1px solid var(--line); padding: 8px 0; } td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); } }
+
+/* Новорічна акція (банер на головній, до 14.01.2027; сам ховається після цієї дати, див. скрипт у index.html) */
+.ny { display: flex; align-items: center; gap: 16px; position: relative; overflow: hidden; margin: 0 0 22px; padding: 16px 20px 30px; border-radius: 14px;
+  background: linear-gradient(120deg, #0a1230, #13224f 60%, #1a2c63); color: #fff; text-decoration: none; }
+.ny:hover { filter: brightness(1.08); }
+.ny-ic { flex: none; width: 64px; height: 64px; position: relative; }
+.ny-text { position: relative; flex: 1; min-width: 0; text-shadow: 0 2px 10px #0a1230; }
+.ny-text b { display: block; font-size: clamp(19px, 3.8vw, 27px); line-height: 1.15; letter-spacing: -.3px; color: #fff; }
+.ny-text span { display: block; margin-top: 4px; font-size: clamp(13px, 2.5vw, 16px); line-height: 1.35; color: #dbe4ff; }
+.ny em { position: relative; flex: none; font-style: normal; font-weight: 900; font-size: clamp(12px, 2.4vw, 15px); letter-spacing: .4px; padding: 9px 16px; border-radius: 30px; background: #ffc93c; color: #111; transform: rotate(3deg); white-space: nowrap; }
+.ny-graph { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34px; opacity: .8; pointer-events: none; }
+@media (max-width: 560px) { .ny { flex-wrap: wrap; padding: 14px 14px 30px; } .ny-ic { width: 48px; height: 48px; } .ny em { order: 3; margin-left: 62px; } }
