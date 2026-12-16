@@ -4,83 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlindDriver на Android Auto</title>
-<meta name="description" content="BlindDriver на екрані авто через Android Auto: підключення стане можливим після виходу версії з Android Auto в Google Play; версія з GitHub в авто не працює.">
+<meta name="description" content="BlindDriver на екрані авто через Android Auto: встановіть BlindDriver з Google Play і підключіть телефон до авто; інструкція з переходу з версії з GitHub.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <nav><a href="index.html">BlindDriver</a><a href="android-auto.html">Android Auto</a><a href="graph-guidance.html">Ведення за графом</a><a href="pricing.html">Тарифи</a><a href="devices.html">Два пристрої</a><a href="privacy.html">Політика конфіденційності</a><a href="delete.html">Видалення даних</a></nav>
   <h1>BlindDriver на Android Auto</h1>
-  <p class="meta">Лише у версії з Google Play, після виходу збірки з підтримкою Android Auto. Android Auto входить у безкоштовну редакцію: окремо платити за нього не потрібно.</p>
+  <p class="meta">Працює у версії з Google Play. Android Auto входить у безкоштовну редакцію: окремо платити за нього не потрібно.</p>
 
   <p>BlindDriver показує карту й веде по маршруту на екрані автомобіля, коли телефон підключено до Android Auto (кабелем або без дроту).</p>
 
   <div class="box">
-    <p><b>Зараз підключити BlindDriver до Android Auto не можна (оновлено 9.11.2026).</b> У Google Play ще немає версії з підтримкою Android Auto:
-      вона готується до виходу. Підключення стане можливим лише після того, як ця версія з'явиться в Google Play. Ми напишемо про це в
-      <a href="https://t.me/BlindDriver">групі в Telegram</a> і на цій сторінці. До того переходити з GitHub на Google Play заради Android Auto не потрібно. Є <a href="#unofficial">неофіційний обхідний спосіб для версії з GitHub</a> (працює не на всіх телефонах).</p>
+    <p><b>Android Auto вже доступний у версії BlindDriver з Google Play.</b>
+      Встановіть або оновіть <a href="https://play.google.com/store/apps/details?id=ua.nav.blinddriver"><b>BlindDriver з Google Play</b></a> і підключіть телефон до авто.
+      Якщо зараз у вас версія з GitHub, почніть з <a href="#step1">кроку 1</a>: він показує, як перейти без втрати даних.</p>
     <p><b>Чому не працює версія з GitHub:</b> в автомобілі Android Auto показує BlindDriver <b>лише тоді, коли його встановлено з Google Play</b>.
       Версію з GitHub (APK) Android Auto приховує, і перемикач «Невідомі джерела» в параметрах розробника Android Auto тут <b>не допомагає</b>:
       за правилами Google він діє для музики, повідомлень і застосунків для стоянки, але не для навігаційних застосунків, зроблених на бібліотеці Android for Cars
-      (<a href="https://developer.android.com/training/cars/testing#unknown-sources">документація Google</a>). Раніше ця сторінка радила «Невідомі джерела»: це була наша помилка,
-      на емуляторі автомобільного екрана (Desktop Head Unit) застосунок з GitHub видно, а в справжній машині — ні.</p>
+      (<a href="https://developer.android.com/training/cars/testing#unknown-sources">документація Google</a>).
+      Якщо хочете лишитися на версії з GitHub, є <a href="#unofficial">неофіційний обхідний спосіб</a> (працює не на всіх телефонах).</p>
   </div>
-
-  <h2 id="unofficial">Неофіційний спосіб для версії з GitHub</h2>
-  <div class="box">
-    <p>Android Auto дивиться на те, <b>чим встановлено застосунок</b>. Якщо переустановити той самий APK з GitHub, позначивши встановлювачем Google Play
-      (<code>com.android.vending</code>), Android Auto вважає його встановленим з Play і показує BlindDriver в авто. Застосунок при цьому не змінюється.</p>
-    <p><b>Це обхідний шлях, а не офіційний спосіб.</b> Ми знаємо причину (встановлювач), але на всіх телефонах результат не гарантуємо:</p>
-    <ul>
-      <li>На оболонках на кшталт realme UI / ColorOS він <b>не спрацював</b>: система сама записує встановлювачем «pc». На чистому Android і в багатьох інших оболонках, за відгуками користувачів, працює.</li>
-      <li>Після кожного оновлення з самого BlindDriver (Налаштування → Підписка й оновлення) встановлювач скидається, і Android Auto знову ховає застосунок. Тоді спосіб треба повторити (або оновлювати цією ж командою).</li>
-      <li>Дані й підписка зберігаються: ставимо поверх (ключ <code>-r</code>).</li>
-      <li>Це не перехід на версію з Google Play: вона підписана іншим ключем, туди переходять лише через видалення й резервну копію (крок 1 нижче).</li>
-      <li>Потрібне налагодження за USB або «Бездротове налагодження»: це права рівня оболонки, тому програми завантажуйте тільки з офіційних сторінок.</li>
-    </ul>
-  </div>
-
-  <h3>Перед початком</h3>
-  <ol>
-    <li>Збережіть резервну копію: BlindDriver → Налаштування → Підписка й оновлення → Резервна копія.</li>
-    <li>Завантажте останній APK: <a href="https://github.com/chatmag/blinddriver-releases/releases/latest">github.com/chatmag/blinddriver-releases/releases/latest</a>.</li>
-    <li>На телефоні: Налаштування → Про телефон → 7 разів торкніться «Номер збірки» → у «Параметрах розробника» увімкніть «Налагодження за USB» (для способу Б — «Бездротове налагодження»).</li>
-  </ol>
-
-  <h3>Спосіб А: з комп'ютером (без стороннього софту)</h3>
-  <ol>
-    <li>Завантажте <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform-Tools від Google</a> (розпакувати, встановлювати нічого не треба).</li>
-    <li>Підключіть телефон кабелем і дозвольте налагодження.</li>
-    <li>У папці platform-tools відкрийте командний рядок і виконайте <code>adb devices</code>: телефон має бути в списку зі статусом <code>device</code>.</li>
-    <li>Виконайте <code>adb install -r -i com.android.vending BlindDriver-X.Y.Z.apk</code>, де <code>BlindDriver-X.Y.Z.apk</code> — шлях до завантаженого APK. Має з'явитися <code>Success</code>.</li>
-  </ol>
-
-  <h3>Спосіб Б: тільки телефон</h3>
-  <p>Потрібні безкоштовні відкриті програми Shizuku і Install With Options (або App Manager). Завантажуйте їх лише з офіційних сторінок: Shizuku дає програмам права оболонки, тому підроблені збірки небезпечні.</p>
-  <ol>
-    <li><b>Shizuku</b>: <a href="https://shizuku.rikka.app/">офіційний сайт з інструкцією</a>, <a href="https://github.com/RikkaApps/Shizuku/releases">завантаження APK на GitHub</a>.
-      Встановіть, відкрийте й запустіть через «Бездротове налагодження» (у самій програмі є покрокова інструкція).</li>
-    <li><b>Install With Options</b> (потребує Shizuku): <a href="https://github.com/zacharee/InstallWithOptions">офіційна сторінка й завантаження</a>.
-      Оберіть APK BlindDriver, у налаштуваннях встановлення вкажіть встановлювачем <code>com.android.vending</code> і встановіть поверх.</li>
-    <li><b>Альтернатива — App Manager</b> (теж працює через Shizuku або бездротове налагодження): <a href="https://f-droid.org/packages/io.github.muntashirakon.AppManager">F-Droid</a>,
-      <a href="https://github.com/MuntashirAkon/AppManager">код і релізи</a>. Відкрийте APK BlindDriver → «Встановити», у параметрах встановлення оберіть встановлювач «Google Play» (<code>com.android.vending</code>).</li>
-  </ol>
-
-  <h3>Перевірка без авто</h3>
-  <p>Відкрийте Android Auto на телефоні → «Налаштувати панель запуску». Якщо BlindDriver є в списку, він з'явиться й на екрані авто. Якщо немає: перезапустіть Android Auto, відключіть і підключіть телефон; на деяких оболонках приховування лишається (див. обмеження вище).
-    Не вийшло? Напишіть у <a href="https://t.me/BlindDriver">групу в Telegram</a> модель телефона й оболонку (realme UI, MIUI, One UI…): це допоможе зрозуміти, де спрацьовує, а де ні.</p>
-
-  <p>Усе, що нижче (кроки 1–3 й користування), знадобиться, коли версія з Android Auto вийде в Google Play.</p>
 
   <h2>Що потрібно</h2>
   <ul>
-    <li>Телефон з Android 10 або новішим і BlindDriver <b>з Google Play</b>, версія з підтримкою Android Auto (вийде найближчим часом).</li>
+    <li>Телефон з Android 10 або новішим і BlindDriver <b>з Google Play</b>, остання версія.</li>
     <li>Android Auto: на Android 10 і новіших він уже вбудований у систему, на Android 9 його потрібно встановити з Google Play. Оновіть його до останньої версії.</li>
     <li>Автомобіль або головний пристрій з підтримкою Android Auto (кабелем чи по Wi-Fi).</li>
   </ul>
 
-  <h2>Крок 1. Перейдіть з версії з GitHub на версію з Google Play</h2>
-  <p>Робіть це після виходу версії з Android Auto в Google Play. Версії з GitHub і з Google Play підписані різними ключами, тому поверх одна одної не ставляться: спершу потрібно видалити версію з GitHub.
+  <h2 id="step1">Крок 1. Перейдіть з версії з GitHub на версію з Google Play</h2>
+  <p>Якщо BlindDriver у вас уже з Google Play, цей крок пропустіть. Версії з GitHub і з Google Play підписані різними ключами, тому поверх одна одної не ставляться: спершу потрібно видалити версію з GitHub.
     Щоб не втратити обране, адреси, збережені маршрути й налаштування, перенесіть їх резервною копією.</p>
   <ol>
     <li>У BlindDriver з GitHub: <b>Налаштування → Підписка й оновлення → Резервна копія → зберегти копію</b> у файл (наприклад, у «Завантаження»).</li>
@@ -129,7 +83,7 @@
   <table>
     <thead><tr><th>Що бачите</th><th>Що робити</th></tr></thead>
     <tbody>
-      <tr><td data-l="Що бачите">BlindDriver немає серед застосунків авто</td><td data-l="Що робити">Версію з GitHub Android Auto в машині не показує: потрібна версія з Google Play з підтримкою Android Auto (крок 1), яка ще не вийшла. Якщо вона у вас уже є, оновіть Android Auto й перепідключіть телефон.</td></tr>
+      <tr><td data-l="Що бачите">BlindDriver немає серед застосунків авто</td><td data-l="Що робити">Версію з GitHub Android Auto в машині не показує: потрібна версія з Google Play (<a href="#step1">крок 1</a>). Якщо вона у вас уже є, оновіть BlindDriver та Android Auto й перепідключіть телефон.</td></tr>
       <tr><td data-l="Що бачите">Екран авто чорний або «Відео вимкнено»</td><td data-l="Що робити">Розблокуйте телефон і перепідключіть його. Екран телефона має бути ввімкнений під час першого з'єднання.</td></tr>
       <tr><td data-l="Що бачите">Застосунок на екрані авто закрився</td><td data-l="Що робити">Відкрийте BlindDriver на телефоні й повторіть. Якщо повторюється, надішліть лог: Налаштування → «Надіслати лог розробнику» (у ньому є й останні помилки) і напишіть марку авто чи головного пристрою.</td></tr>
       <tr><td data-l="Що бачите">Карта порожня, лише позиція</td><td data-l="Що робити">Потрібен інтернет для карти або завантажена офлайн-карта, а для офлайн-маршрутів граф доріг (Налаштування → Карта й офлайн).</td></tr>
@@ -145,6 +99,50 @@
     <li>Набір кнопок і вибір точки на карті у версії з Google Play можуть трохи відрізнятися: Google перевіряє застосунки для авто за власними правилами.</li>
     <li>Не користуйтесь телефоном і екраном за кермом: налаштовуйте маршрут до початку руху.</li>
   </ul>
+
+  <h2 id="unofficial">Неофіційний спосіб для версії з GitHub</h2>
+  <div class="box">
+    <p>Android Auto дивиться на те, <b>чим встановлено застосунок</b>. Якщо переустановити той самий APK з GitHub, позначивши встановлювачем Google Play
+      (<code>com.android.vending</code>), Android Auto вважає його встановленим з Play і показує BlindDriver в авто. Застосунок при цьому не змінюється.</p>
+    <p><b>Це обхідний шлях, а не офіційний спосіб.</b> Ми знаємо причину (встановлювач), але на всіх телефонах результат не гарантуємо:</p>
+    <ul>
+      <li>На оболонках на кшталт realme UI / ColorOS він <b>не спрацював</b>: система сама записує встановлювачем «pc». На чистому Android і в багатьох інших оболонках, за відгуками користувачів, працює.</li>
+      <li>Після кожного оновлення з самого BlindDriver (Налаштування → Підписка й оновлення) встановлювач скидається, і Android Auto знову ховає застосунок. Тоді спосіб треба повторити (або оновлювати цією ж командою).</li>
+      <li>Дані й підписка зберігаються: ставимо поверх (ключ <code>-r</code>).</li>
+      <li>Це не перехід на версію з Google Play: вона підписана іншим ключем, туди переходять лише через видалення й резервну копію (<a href="#step1">крок 1</a>).</li>
+      <li>Потрібне налагодження за USB або «Бездротове налагодження»: це права рівня оболонки, тому програми завантажуйте тільки з офіційних сторінок.</li>
+    </ul>
+  </div>
+
+  <h3>Перед початком</h3>
+  <ol>
+    <li>Збережіть резервну копію: BlindDriver → Налаштування → Підписка й оновлення → Резервна копія.</li>
+    <li>Завантажте останній APK: <a href="https://github.com/chatmag/blinddriver-releases/releases/latest">github.com/chatmag/blinddriver-releases/releases/latest</a>.</li>
+    <li>На телефоні: Налаштування → Про телефон → 7 разів торкніться «Номер збірки» → у «Параметрах розробника» увімкніть «Налагодження за USB» (для способу Б — «Бездротове налагодження»).</li>
+  </ol>
+
+  <h3>Спосіб А: з комп'ютером (без стороннього софту)</h3>
+  <ol>
+    <li>Завантажте <a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform-Tools від Google</a> (розпакувати, встановлювати нічого не треба).</li>
+    <li>Підключіть телефон кабелем і дозвольте налагодження.</li>
+    <li>У папці platform-tools відкрийте командний рядок і виконайте <code>adb devices</code>: телефон має бути в списку зі статусом <code>device</code>.</li>
+    <li>Виконайте <code>adb install -r -i com.android.vending BlindDriver-X.Y.Z.apk</code>, де <code>BlindDriver-X.Y.Z.apk</code> — шлях до завантаженого APK. Має з'явитися <code>Success</code>.</li>
+  </ol>
+
+  <h3>Спосіб Б: тільки телефон</h3>
+  <p>Потрібні безкоштовні відкриті програми Shizuku і Install With Options (або App Manager). Завантажуйте їх лише з офіційних сторінок: Shizuku дає програмам права оболонки, тому підроблені збірки небезпечні.</p>
+  <ol>
+    <li><b>Shizuku</b>: <a href="https://shizuku.rikka.app/">офіційний сайт з інструкцією</a>, <a href="https://github.com/RikkaApps/Shizuku/releases">завантаження APK на GitHub</a>.
+      Встановіть, відкрийте й запустіть через «Бездротове налагодження» (у самій програмі є покрокова інструкція).</li>
+    <li><b>Install With Options</b> (потребує Shizuku): <a href="https://github.com/zacharee/InstallWithOptions">офіційна сторінка й завантаження</a>.
+      Оберіть APK BlindDriver, у налаштуваннях встановлення вкажіть встановлювачем <code>com.android.vending</code> і встановіть поверх.</li>
+    <li><b>Альтернатива — App Manager</b> (теж працює через Shizuku або бездротове налагодження): <a href="https://f-droid.org/packages/io.github.muntashirakon.AppManager">F-Droid</a>,
+      <a href="https://github.com/MuntashirAkon/AppManager">код і релізи</a>. Відкрийте APK BlindDriver → «Встановити», у параметрах встановлення оберіть встановлювач «Google Play» (<code>com.android.vending</code>).</li>
+  </ol>
+
+  <h3>Перевірка без авто</h3>
+  <p>Відкрийте Android Auto на телефоні → «Налаштувати панель запуску». Якщо BlindDriver є в списку, він з'явиться й на екрані авто. Якщо немає: перезапустіть Android Auto, відключіть і підключіть телефон; на деяких оболонках приховування лишається (див. обмеження вище).
+    Не вийшло? Напишіть у <a href="https://t.me/BlindDriver">групу в Telegram</a> модель телефона й оболонку (realme UI, MIUI, One UI…): це допоможе зрозуміти, де спрацьовує, а де ні.</p>
 
   <h2>Контакти</h2>
   <div class="box">
